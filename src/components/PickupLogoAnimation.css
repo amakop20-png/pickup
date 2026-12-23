@@ -1,0 +1,396 @@
+/* ==========================================================================
+   Pickup Logo & 6-Step Animation Sequence
+   1. pop-out   (750ms)    - Distinctive U pops vertically out of waste bin
+   2. roll      (950ms)    - U performs a smooth, natural rolling movement
+   3. hold      (180000ms) - U stays visible and stationary for 180 seconds
+   4. emerge    (1120ms)   - Remaining letters emerge from the U sequentially
+   5. complete  (1600ms)   - Complete Pickup logo displayed cleanly
+   6. returning (700ms)    - Smoothly returns to original default appearance
+   ========================================================================== */
+
+.pickup-logo {
+  --logo-primary: #11181c;
+  --logo-u: #ffe135;
+  --logo-u-outline: transparent;
+  --logo-u-stroke: #11181c;
+  --logo-accent: #11181c;
+  --logo-wheel-outer: #11181c;
+  --logo-wheel-inner: #ffe135;
+  --logo-font-size: 1.45rem;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+  vertical-align: middle;
+}
+
+/* Color variants preserving original Pickup brand palette & proportions */
+.pickup-logo--navbar {
+  --logo-primary: #11181c;
+  --logo-u: #ffe135;
+  --logo-u-outline: #11181c;
+  --logo-u-stroke: #11181c;
+  --logo-accent: #11181c;
+  --logo-wheel-outer: #11181c;
+  --logo-wheel-inner: #ffe135;
+}
+
+.pickup-logo--loader {
+  --logo-primary: #11181c;
+  --logo-u: #ffe135;
+  --logo-u-outline: #11181c;
+  --logo-u-stroke: #11181c;
+  --logo-accent: #11181c;
+  --logo-wheel-outer: #11181c;
+  --logo-wheel-inner: #ffe135;
+}
+
+.pickup-logo--layout3 {
+  --logo-primary: #11181c;
+  --logo-u: #ffe135;
+  --logo-u-outline: #11181c;
+  --logo-u-stroke: #11181c;
+  --logo-accent: #11181c;
+  --logo-wheel-outer: #11181c;
+  --logo-wheel-inner: #ffe135;
+}
+
+.pickup-logo--dark {
+  --logo-primary: #ffffff;
+  --logo-u: #ffd43b;
+  --logo-u-outline: transparent;
+  --logo-u-stroke: #ffd43b;
+  --logo-accent: #ffd43b;
+  --logo-wheel-outer: #161618;
+  --logo-wheel-inner: #ffd43b;
+}
+
+/* Size scales */
+.pickup-logo--sm {
+  --logo-font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+}
+
+.pickup-logo--md {
+  --logo-font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+}
+
+.pickup-logo--lg {
+  --logo-font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.pickup-logo__wordmark {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.02em;
+  font-family: var(--heading, system-ui, sans-serif);
+  font-size: var(--logo-font-size);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* Standard letters (P, I, C, K, and trailing P) */
+.pickup-logo__letter {
+  position: relative;
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  z-index: 1;
+}
+
+.pickup-logo__letter--primary {
+  color: var(--logo-primary);
+}
+
+.pickup-logo__letter--accent {
+  color: var(--logo-accent);
+}
+
+/* Distinctive Waste-Bin U stage */
+.pickup-logo__u-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 0.96em;
+  height: 1.08em;
+  margin-inline: 0.02em;
+  z-index: 3;
+}
+
+.pickup-logo__bin-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--logo-u-stroke);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pickup-logo__bin-lid {
+  transform-origin: 10px 9px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.pickup-logo__bin-shell {
+  transition: opacity 380ms ease;
+}
+
+.pickup-logo__u-pop,
+.pickup-logo__u-roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  z-index: 2;
+}
+
+.pickup-logo__u-glyph {
+  width: 100%;
+  height: 100%;
+  color: var(--logo-u);
+  overflow: visible;
+}
+
+.pickup-logo__u-glyph path {
+  stroke: var(--logo-u-outline);
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.pickup-logo__u-wheel-outer {
+  fill: var(--logo-wheel-outer);
+}
+
+.pickup-logo__u-wheel-inner {
+  fill: var(--logo-wheel-inner);
+}
+
+.pickup-logo__phase-label {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(17, 24, 28, 0.72);
+}
+
+/* ==========================================================================
+   Phase 0: DEFAULT (Original default logo appearance)
+   ========================================================================== */
+.pickup-logo--phase-default .pickup-logo__letter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.pickup-logo--phase-default .pickup-logo__bin-shell {
+  opacity: 0;
+}
+
+.pickup-logo--phase-default .pickup-logo__bin-lid {
+  transform: rotate(0deg) translateY(0);
+  opacity: 1;
+}
+
+.pickup-logo--phase-default .pickup-logo__u-pop,
+.pickup-logo--phase-default .pickup-logo__u-roll {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+/* ==========================================================================
+   Stage 1: POP-OUT (U emerges vertically out of the waste bin)
+   ========================================================================== */
+.pickup-logo--phase-pop-out .pickup-logo__letter {
+  opacity: 0;
+  transform: translate3d(var(--from-u-x), 0.08em, 0) scale(0.2);
+}
+
+.pickup-logo--phase-pop-out .pickup-logo__bin-shell {
+  opacity: 1;
+}
+
+.pickup-logo--phase-pop-out .pickup-logo__bin-lid {
+  animation: pickupBinLidOpen 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pickup-logo--phase-pop-out .pickup-logo__u-pop {
+  animation: pickupUPopOut 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   Stage 2: ROLL (Smooth, physically natural rolling movement into place)
+   ========================================================================== */
+.pickup-logo--phase-roll .pickup-logo__letter {
+  opacity: 0;
+  transform: translate3d(var(--from-u-x), 0.08em, 0) scale(0.2);
+}
+
+.pickup-logo--phase-roll .pickup-logo__bin-shell {
+  opacity: 0.35;
+}
+
+.pickup-logo--phase-roll .pickup-logo__bin-lid {
+  transform: rotate(-38deg) translate(-2px, -4px);
+  opacity: 0.55;
+}
+
+.pickup-logo--phase-roll .pickup-logo__u-pop {
+  animation: pickupUSettleFromPop 950ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+.pickup-logo--phase-roll .pickup-logo__u-roll {
+  transform-origin: 50% 56%;
+  animation: pickupURoll 950ms cubic-bezier(0.32, 0.06, 0.24, 1) forwards;
+}
+
+/* ==========================================================================
+   Stage 3: HOLD (U remains visible & stationary for exactly 180,000 ms)
+   ========================================================================== */
+.pickup-logo--phase-hold .pickup-logo__letter {
+  opacity: 0;
+  transform: translate3d(var(--from-u-x), 0.08em, 0) scale(0.2);
+}
+
+.pickup-logo--phase-hold .pickup-logo__bin-shell {
+  opacity: 0;
+}
+
+.pickup-logo--phase-hold .pickup-logo__bin-lid {
+  transform: rotate(0deg) translateY(0);
+  opacity: 1;
+}
+
+.pickup-logo--phase-hold .pickup-logo__u-pop,
+.pickup-logo--phase-hold .pickup-logo__u-roll {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+/* ==========================================================================
+   Stage 4: EMERGE (Remaining letters emerge outward from the U sequentially)
+   ========================================================================== */
+.pickup-logo--phase-emerge .pickup-logo__bin-shell {
+  opacity: 0;
+}
+
+.pickup-logo--phase-emerge .pickup-logo__bin-lid {
+  transform: rotate(0deg) translateY(0);
+  opacity: 1;
+}
+
+.pickup-logo--phase-emerge .pickup-logo__letter {
+  opacity: 0;
+  transform: translate3d(var(--from-u-x), 0.08em, 0) scale(0.2);
+  animation: pickupLetterEmergeFromU 560ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--emerge-delay, 0ms) forwards;
+}
+
+/* ==========================================================================
+   Stage 5: COMPLETE (Display complete Pickup logo cleanly)
+   ========================================================================== */
+.pickup-logo--phase-complete .pickup-logo__letter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.pickup-logo--phase-complete .pickup-logo__bin-shell {
+  opacity: 0;
+}
+
+.pickup-logo--phase-complete .pickup-logo__bin-lid {
+  transform: rotate(0deg) translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Stage 6: RETURNING (Smoothly return to original default appearance)
+   ========================================================================== */
+.pickup-logo--phase-returning .pickup-logo__letter,
+.pickup-logo--phase-returning .pickup-logo__u-pop,
+.pickup-logo--phase-returning .pickup-logo__u-roll {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+}
+
+.pickup-logo--phase-returning .pickup-logo__bin-shell {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.pickup-logo--phase-returning .pickup-logo__bin-lid {
+  transform: rotate(0deg) translateY(0);
+  opacity: 1;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+}
+
+/* ==========================================================================
+   Keyframes — smooth, restrained, physically natural motion
+   ========================================================================== */
+@keyframes pickupBinLidOpen {
+  0% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  100% {
+    transform: rotate(-38deg) translate(-2px, -4px);
+  }
+}
+
+@keyframes pickupUPopOut {
+  0% {
+    opacity: 0.3;
+    transform: translate3d(0, 0.36em, 0) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, -0.34em, 0) scale(1);
+  }
+}
+
+@keyframes pickupUSettleFromPop {
+  0% {
+    transform: translate3d(0, -0.34em, 0) scale(1);
+  }
+  65% {
+    transform: translate3d(0, -0.08em, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pickupURoll {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pickupLetterEmergeFromU {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--from-u-x), 0.08em, 0) scale(0.2);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}

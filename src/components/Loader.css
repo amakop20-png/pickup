@@ -1,0 +1,105 @@
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #ffd43b;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 420ms ease;
+}
+
+.page-loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.loader-logo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding-top: 16px;
+}
+
+.loader-progress {
+  width: min(220px, 60vw);
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(17, 24, 28, 0.14);
+  overflow: hidden;
+}
+
+.loader-progress__bar {
+  display: block;
+  height: 100%;
+  width: 18%;
+  border-radius: inherit;
+  background: #11181c;
+  transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-loader[data-loader-phase='pop-out'] .loader-progress__bar {
+  width: 22%;
+}
+
+.page-loader[data-loader-phase='roll'] .loader-progress__bar {
+  width: 44%;
+}
+
+.page-loader[data-loader-phase='hold'] .loader-progress__bar {
+  width: 62%;
+}
+
+.page-loader[data-loader-phase='emerge'] .loader-progress__bar {
+  width: 86%;
+}
+
+.page-loader[data-loader-phase='complete'] .loader-progress__bar,
+.page-loader[data-loader-phase='returning'] .loader-progress__bar,
+.page-loader[data-loader-phase='default'] .loader-progress__bar {
+  width: 100%;
+}
+
+.loader-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1.5px solid rgba(17, 24, 28, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: #11181c;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.loader-skip-btn:hover {
+  background: rgba(17, 24, 28, 0.08);
+  border-color: #11181c;
+}
+
+.loader-skip-btn:focus-visible {
+  outline: 2.5px solid #11181c;
+  outline-offset: 3px;
+}

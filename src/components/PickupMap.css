@@ -1,0 +1,82 @@
+.pickup-map-shell {
+  position: relative;
+  width: 100%;
+  border: 2.5px solid #11181c;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e2faf7;
+  box-shadow: 0 6px 0 #11181c;
+}
+
+.pickup-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.pickup-leaflet-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.pickup-leaflet-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2.5px solid #11181c;
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #11181c;
+  box-shadow: 0 3px 0 #11181c;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.pickup-leaflet-pin--yellow {
+  background: #ffd43b;
+}
+
+.pickup-leaflet-pin--teal {
+  background: #2ee6d6;
+}
+
+.pickup-leaflet-pin--pink {
+  background: #d7f33c;
+}
+
+.pickup-leaflet-pin.is-selected {
+  width: 38px;
+  height: 38px;
+  font-size: 0.84rem;
+  outline: 4px solid rgba(17, 24, 28, 0.22);
+  transform: scale(1.06);
+}
+
+.pickup-map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--sans);
+  color: #11181c;
+}
+
+.pickup-map-popup__zone {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #054a42;
+}
+
+.pickup-map-popup strong {
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.pickup-map-popup span:last-child {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #3f484d;
+}
