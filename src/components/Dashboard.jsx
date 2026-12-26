@@ -1,5 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
+import {
+  AlertCircleIcon,
+  ArrowLeftIcon,
+  BellIcon,
+  CalendarIcon,
+  CameraIcon,
+  CheckIcon,
+  CloseIcon,
+  HistoryIcon,
+  LayoutGridIcon,
+  LogOutIcon,
+  MenuIcon,
+  MoonIcon,
+  PlusIcon,
+  SunIcon,
+  UserIcon,
+} from './Icons.jsx';
 import './Dashboard.css';
 
 const STREETS = [
@@ -20,11 +37,10 @@ const INITIAL_HISTORY = [
 ];
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: '▦' },
-  { id: 'profile', label: 'User Profile', icon: '◉' },
-  { id: 'schedule', label: 'Street & Schedule', icon: '◷' },
-  { id: 'reminders', label: 'Reminders', icon: '🔔' },
-  { id: 'history', label: 'Pickup History', icon: '↺' },
+  { id: 'overview', label: 'Overview', Icon: LayoutGridIcon },
+  { id: 'schedule', label: 'Street & Schedule', Icon: CalendarIcon },
+  { id: 'reminders', label: 'Reminders', Icon: BellIcon },
+  { id: 'history', label: 'Pickup History', Icon: HistoryIcon },
 ];
 
 function getInitials(name = 'Pickup Member') {
@@ -51,6 +67,46 @@ function Dashboard({
   const [profileSaved, setProfileSaved] = useState(false);
   const [reminderSaved, setReminderSaved] = useState(false);
   const [catchupSent, setCatchupSent] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem('pickup_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+  const [avatarUrl, setAvatarUrl] = useState(() => user?.avatarUrl || '');
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('pickup_theme', theme);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const handleAvatarUpload = (event) => {
+    const file = event.target.files?.[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+      setAvatarUrl(dataUrl);
+      onUpdateUser?.({ ...profileDraft, avatarUrl: dataUrl });
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveAvatar = () => {
+    setAvatarUrl('');
+    onUpdateUser?.({ ...profileDraft, avatarUrl: '' });
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   const [profileDraft, setProfileDraft] = useState(() => ({
     fullName: user?.fullName || 'Chinedu Okafor',
@@ -115,6 +171,16 @@ function Dashboard({
         <div className="dash-sidebar__top">
           <button
             type="button"
+            className="dash-mobile-toggle"
+            aria-label="Toggle dashboard menu"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            {mobileMenuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
+          </button>
+
+          <button
+            type="button"
             className="dash-logo-btn"
             onClick={onBackHome}
             aria-label="Back to Pickup homepage"
@@ -124,56 +190,55 @@ function Dashboard({
 
           <button
             type="button"
-            className="dash-mobile-toggle"
-            aria-label="Toggle dashboard menu"
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className={`dash-avatar-btn${activeTab === 'profile' ? ' is-active' : ''}`}
+            onClick={() => handleTabSelect('profile')}
+            aria-label="Open profile"
+            title={`${displayName} — Open profile`}
           >
-            {mobileMenuOpen ? '✕' : '☰'}
+            {avatarUrl ? (
+              <img src={avatarUrl} alt={displayName} className="dash-avatar-img" />
+            ) : (
+              <span className="dash-avatar dash-avatar--sm">{initials}</span>
+            )}
           </button>
         </div>
 
         <div className={`dash-sidebar__body${mobileMenuOpen ? ' is-open' : ''}`}>
-          {/* User Profile mini-card in sidebar */}
-          <button
-            type="button"
-            className="dash-user-mini"
-            onClick={() => handleTabSelect('profile')}
-          >
-            <span className="dash-avatar dash-avatar--sm">{initials}</span>
-            <div className="dash-user-mini__text">
-              <strong>{displayName}</strong>
-              <span>{currentStreetObj.name}</span>
-            </div>
-          </button>
-
           <nav className="dash-nav">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map(({ id, label, Icon }) => (
               <button
-                key={item.id}
+                key={id}
                 type="button"
-                className={`dash-nav-item${activeTab === item.id ? ' is-active' : ''}`}
-                onClick={() => handleTabSelect(item.id)}
-                aria-current={activeTab === item.id ? 'page' : undefined}
+                className={`dash-nav-item${activeTab === id ? ' is-active' : ''}`}
+                onClick={() => handleTabSelect(id)}
+                aria-current={activeTab === id ? 'page' : undefined}
               >
                 <span className="dash-nav-icon" aria-hidden="true">
-                  {item.icon}
+                  <Icon size={18} />
                 </span>
-                <span>{item.label}</span>
+                <span>{label}</span>
               </button>
             ))}
           </nav>
 
           <div className="dash-sidebar__footer">
+            <button
+              type="button"
+              className="dash-side-action"
+              onClick={handleToggleTheme}
+            >
+              {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
             <button type="button" className="dash-side-action" onClick={onBackHome}>
-              ← Back to website
+              <ArrowLeftIcon size={16} /> Back to website
             </button>
             <button
               type="button"
               className="dash-side-action dash-side-action--logout"
               onClick={onLogout}
             >
-              Log out
+              <LogOutIcon size={16} /> Log out
             </button>
           </div>
         </div>
@@ -196,17 +261,47 @@ function Dashboard({
           <div className="dash-topbar__actions">
             <button
               type="button"
+              className="dash-icon-btn"
+              onClick={handleToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+            </button>
+            <button
+              type="button"
               className="dash-btn dash-btn--secondary"
               onClick={onOpenReport}
             >
-              Report missed
+              <AlertCircleIcon size={16} /> Report missed
             </button>
             <button
               type="button"
               className="dash-btn dash-btn--primary"
               onClick={handleRequestCatchup}
             >
-              {catchupSent ? '✓ Catch-up requested' : '+ Catch-up pickup'}
+              {catchupSent ? (
+                <>
+                  <CheckIcon size={16} /> Catch-up requested
+                </>
+              ) : (
+                <>
+                  <PlusIcon size={16} /> Catch-up pickup
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              className={`dash-avatar-btn${activeTab === 'profile' ? ' is-active' : ''}`}
+              onClick={() => handleTabSelect('profile')}
+              aria-label="Open profile"
+              title={`${displayName} — Open profile`}
+            >
+              {avatarUrl ? (
+                <img src={avatarUrl} alt={displayName} className="dash-avatar-img" />
+              ) : (
+                <span className="dash-avatar dash-avatar--sm">{initials}</span>
+              )}
             </button>
           </div>
         </header>
@@ -214,6 +309,59 @@ function Dashboard({
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
           <div className="dash-content">
+            <div className="dash-quick-actions" aria-label="Quick navigation">
+              <button
+                type="button"
+                className="dash-quick-tile"
+                onClick={() => handleTabSelect('schedule')}
+              >
+                <span className="dash-quick-tile__icon dash-quick-tile__icon--yellow">
+                  <CalendarIcon size={18} />
+                </span>
+                <span>Schedule</span>
+              </button>
+              <button
+                type="button"
+                className="dash-quick-tile"
+                onClick={() => handleTabSelect('reminders')}
+              >
+                <span className="dash-quick-tile__icon dash-quick-tile__icon--lime">
+                  <BellIcon size={18} />
+                </span>
+                <span>Reminders</span>
+              </button>
+              <button
+                type="button"
+                className="dash-quick-tile"
+                onClick={() => handleTabSelect('history')}
+              >
+                <span className="dash-quick-tile__icon dash-quick-tile__icon--teal">
+                  <HistoryIcon size={18} />
+                </span>
+                <span>History</span>
+              </button>
+              <button
+                type="button"
+                className="dash-quick-tile"
+                onClick={() => handleTabSelect('profile')}
+              >
+                <span className="dash-quick-tile__icon dash-quick-tile__icon--pink">
+                  <UserIcon size={18} />
+                </span>
+                <span>Profile</span>
+              </button>
+              <button
+                type="button"
+                className="dash-quick-tile"
+                onClick={onOpenReport}
+              >
+                <span className="dash-quick-tile__icon dash-quick-tile__icon--cream">
+                  <AlertCircleIcon size={18} />
+                </span>
+                <span>Report missed</span>
+              </button>
+            </div>
+
             <div className="dash-stats-grid">
               <div className="dash-stat-card dash-stat-card--yellow">
                 <span className="dash-stat-label">NEXT PICKUP</span>
@@ -361,12 +509,57 @@ function Dashboard({
           </div>
         )}
 
-        {/* USER PROFILE TAB */}
+        {/* USER PROFILE PAGE */}
         {activeTab === 'profile' && (
           <div className="dash-content">
+            <div className="dash-profile-back">
+              <button
+                type="button"
+                className="dash-link-btn"
+                onClick={() => handleTabSelect('overview')}
+              >
+                <ArrowLeftIcon size={16} /> Back to Overview
+              </button>
+            </div>
             <div className="dash-grid-two dash-grid-two--profile">
               <section className="dash-card dash-profile-hero-card">
-                <span className="dash-avatar dash-avatar--xl">{initials}</span>
+                <div className="dash-avatar-upload">
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt={displayName}
+                      className="dash-avatar dash-avatar--xl dash-avatar-img"
+                    />
+                  ) : (
+                    <span className="dash-avatar dash-avatar--xl">{initials}</span>
+                  )}
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="dash-file-input"
+                    onChange={handleAvatarUpload}
+                    aria-label="Upload profile picture"
+                  />
+                  <div className="dash-avatar-actions">
+                    <button
+                      type="button"
+                      className="dash-btn dash-btn--secondary dash-btn--sm"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <CameraIcon size={15} /> Change photo
+                    </button>
+                    {avatarUrl && (
+                      <button
+                        type="button"
+                        className="dash-link-btn"
+                        onClick={handleRemoveAvatar}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                </div>
                 <h2>{displayName}</h2>
                 <p>{profileDraft.email}</p>
                 <span className="dash-status-badge dash-status-badge--active">
@@ -570,6 +763,33 @@ function Dashboard({
                     <option value="8:00 PM">8:00 PM</option>
                   </select>
                 </div>
+
+                <div className="dash-field dash-field--full">
+                  <label htmlFor="rem-contact">
+                    {reminders.channel === 'Email'
+                      ? 'Email Address'
+                      : `${reminders.channel} Number`}
+                  </label>
+                  <input
+                    id="rem-contact"
+                    type={reminders.channel === 'Email' ? 'email' : 'tel'}
+                    placeholder={
+                      reminders.channel === 'Email'
+                        ? 'you@example.com'
+                        : '0803 123 4567'
+                    }
+                    value={
+                      reminders.contact ??
+                      (reminders.channel === 'Email'
+                        ? profileDraft.email
+                        : profileDraft.phone)
+                    }
+                    onChange={(e) =>
+                      setReminders((r) => ({ ...r, contact: e.target.value }))
+                    }
+                    required
+                  />
+                </div>
               </div>
 
               <label className="dash-checkbox-row">
@@ -593,7 +813,12 @@ function Dashboard({
                 </button>
                 {reminderSaved && (
                   <span className="dash-saved-msg" role="status">
-                    ✓ Test reminder scheduled via {reminders.channel} at {reminders.time}
+                    ✓ Test reminder scheduled via {reminders.channel} to{' '}
+                    {reminders.contact ||
+                      (reminders.channel === 'Email'
+                        ? profileDraft.email
+                        : profileDraft.phone)}{' '}
+                    at {reminders.time}
                   </span>
                 )}
               </div>

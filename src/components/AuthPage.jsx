@@ -91,34 +91,91 @@ function AuthPage({
       return;
     }
 
-    const derivedName =
-      form.fullName.trim() ||
-      form.email
-        .split('@')[0]
-        .replace(/[._-]+/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase());
+    const normalizedEmail = form.email.trim().toLowerCase();
+    const USERS_KEY = 'pickup_users';
+    let savedUsers = [];
+    try {
+      const raw = window.localStorage.getItem(USERS_KEY);
+      savedUsers = raw ? JSON.parse(raw) : [];
+    } catch {
+      savedUsers = [];
+    }
 
-    const userProfile = {
-      fullName: derivedName,
-      email: form.email.trim(),
-      phone: form.phone.trim() || '0803 123 4567',
-      street: form.street,
-      houseNumber: 'Plot 14',
-      gateNote: 'Leave tied bags beside the black gate by 6:30 AM.',
-      memberSince: 'December 2026',
-      plan: 'Weekly Doorstep Pass',
-    };
+    if (isSignup) {
+      const existing = savedUsers.find((u) => u.email?.toLowerCase() === normalizedEmail);
+      if (existing) {
+        setError('An account with this email already exists. Please log in instead.');
+        return;
+      }
 
-    onAuthSuccess?.(userProfile);
+      const derivedName =
+        form.fullName.trim() ||
+        form.email
+          .split('@')[0]
+          .replace(/[._-]+/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+
+      const userProfile = {
+        fullName: derivedName,
+        email: normalizedEmail,
+        password: form.password,
+        phone: form.phone.trim() || '0803 123 4567',
+        street: form.street,
+        houseNumber: 'Plot 14',
+        gateNote: 'Leave tied bags beside the black gate by 6:30 AM.',
+        memberSince: 'December 2026',
+        plan: 'Weekly Doorstep Pass',
+      };
+
+      try {
+        window.localStorage.setItem(USERS_KEY, JSON.stringify([...savedUsers, userProfile]));
+      } catch {
+        // Ignore storage restrictions
+      }
+
+      onAuthSuccess?.(userProfile);
+      return;
+    }
+
+    // Login: check saved credentials
+    const matched = savedUsers.find((u) => u.email?.toLowerCase() === normalizedEmail);
+    if (!matched) {
+      setError('No account found with this email. Please sign up first.');
+      return;
+    }
+    if (matched.password !== form.password) {
+      setError('Incorrect password. Please try again.');
+      return;
+    }
+
+    onAuthSuccess?.(matched);
   };
 
   const handleForgotPassword = () => {
     setError('');
-    setInfoNotice(
-      form.email.trim()
-        ? `Reset instructions would be sent to ${form.email.trim()}.`
-        : 'Enter your email address above, then click Forgot password.',
-    );
+    const normalizedEmail = form.email.trim().toLowerCase();
+    if (!normalizedEmail || !normalizedEmail.includes('@')) {
+      setInfoNotice('Enter your email address above, then click Forgot password.');
+      return;
+    }
+    if (form.password.length < 6) {
+      setInfoNotice('Type your new password (6+ characters) in the password box, then click Forgot password to reset it.');
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem('pickup_users');
+      const savedUsers = raw ? JSON.parse(raw) : [];
+      const idx = savedUsers.findIndex((u) => u.email?.toLowerCase() === normalizedEmail);
+      if (idx === -1) {
+        setError('No saved account found for that email.');
+        return;
+      }
+      savedUsers[idx] = { ...savedUsers[idx], password: form.password };
+      window.localStorage.setItem('pickup_users', JSON.stringify(savedUsers));
+      setInfoNotice(`Password updated for ${normalizedEmail}. You can log in now.`);
+    } catch {
+      setError('Unable to update password right now.');
+    }
   };
 
   return (

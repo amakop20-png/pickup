@@ -9,7 +9,6 @@ import './Loader.css';
 function Loader({
   isHiding = false,
   onSequenceComplete,
-  onSkip,
   holdDelayMs = PICKUP_ANIMATION_TIMINGS.HOLD_DELAY_MS,
 }) {
   const [phase, setPhase] = useState(ANIMATION_PHASES.POP_OUT);
@@ -38,16 +37,6 @@ function Loader({
         <div className="loader-progress" aria-hidden="true">
           <span className="loader-progress__bar" />
         </div>
-
-        {onSkip && (
-          <button
-            type="button"
-            className="loader-skip-btn"
-            onClick={onSkip}
-          >
-            Enter website <span aria-hidden="true">→</span>
-          </button>
-        )}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
 import { PICKUP_ANIMATION_TIMINGS } from './pickupAnimationConfig.js';
+import { MapPinIcon, CalendarIcon, AlertCircleIcon, UserIcon } from './Icons.jsx';
 import './Navbar.css';
 
 function Navbar({
@@ -70,7 +71,7 @@ function Navbar({
               aria-current={activePage === 'home' ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, 'home', 'pickup-days')}
             >
-              Pickup days
+              <CalendarIcon size={15} /> Pickup days
             </a>
           </li>
           <li>
@@ -79,7 +80,7 @@ function Navbar({
               aria-current={activePage === 'details' ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, 'details')}
             >
-              Street details
+              <MapPinIcon size={15} /> Street details
             </a>
           </li>
           <li>
@@ -88,7 +89,7 @@ function Navbar({
               aria-current={activePage === 'report' ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, 'report')}
             >
-              Missed pickup
+              <AlertCircleIcon size={15} /> Missed pickup
             </a>
           </li>
           <li>
@@ -96,20 +97,17 @@ function Navbar({
               href={user ? '#dashboard' : '#login'}
               onClick={(e) => handleNavClick(e, user ? 'dashboard' : 'login')}
             >
-              {user ? 'Dashboard' : 'Log in'}
+              <UserIcon size={15} /> {user ? 'Dashboard' : 'Log in'}
             </a>
           </li>
         </ul>
 
         <a
-          href={user ? '#dashboard' : '#signup'}
+          href="#profile"
           className="nav-btn"
-          onClick={(e) => handleNavClick(e, user ? 'dashboard' : 'signup')}
+          onClick={(e) => handleNavClick(e, 'profile')}
         >
-          {user ? 'My account' : 'Sign up'}
-          <span className="nav-btn-arrow" aria-hidden="true">
-            →
-          </span>
+          <UserIcon size={16} /> Profile
         </a>
       </div>
     </nav>

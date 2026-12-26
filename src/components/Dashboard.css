@@ -807,3 +807,136 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Quick-Action Navigation Tiles (OPay-inspired effortless access) */
+.dash-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dash-quick-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  border: 2px solid #11181c;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #11181c;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #11181c;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.dash-quick-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #11181c;
+  background: #fffef6;
+}
+
+.dash-quick-tile:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #11181c;
+}
+
+.dash-quick-tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1.5px solid #11181c;
+  color: #11181c;
+}
+
+.dash-quick-tile__icon--yellow { background: #ffd43b; }
+.dash-quick-tile__icon--lime { background: #d7f33c; }
+.dash-quick-tile__icon--teal { background: #2ee6d6; }
+.dash-quick-tile__icon--pink { background: #ff73e5; }
+.dash-quick-tile__icon--cream { background: #fbf9f0; }
+
+/* Header Theme Toggle & Profile Icon Button */
+.dash-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #11181c;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #11181c;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #11181c;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.dash-icon-btn:hover {
+  transform: translateY(-1px);
+  background: #fffef6;
+}
+
+.dash-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  border: 2px solid #11181c;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 2px 0 #11181c;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.dash-avatar-btn:hover,
+.dash-avatar-btn.is-active {
+  transform: translateY(-1px);
+  border-color: #054a42;
+}
+
+.dash-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.dash-profile-back {
+  margin-bottom: 14px;
+}
+
+.dash-avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dash-file-input {
+  display: none;
+}
+
+.dash-avatar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-btn--sm {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}

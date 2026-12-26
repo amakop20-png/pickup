@@ -37,3 +37,128 @@ body {
 img {
   max-width: 100%;
 }
+
+/* Dark Mode Theme Overrides */
+:root[data-theme='dark'] {
+  color: #f4f6f5;
+  background-color: #0b1412;
+}
+
+:root[data-theme='dark'] body {
+  background-color: #0b1412;
+  color: #f4f6f5;
+}
+
+:root[data-theme='dark'] .dash-layout {
+  background: #0b1412;
+  color: #f4f6f5;
+}
+
+:root[data-theme='dark'] .dash-sidebar {
+  background-color: #042e29;
+  border-right-color: #1f3d38;
+}
+
+:root[data-theme='dark'] .dash-topbar {
+  border-bottom-color: #1f3d38;
+}
+
+:root[data-theme='dark'] .dash-title {
+  color: #f4f6f5;
+}
+
+:root[data-theme='dark'] .dash-quick-tile,
+:root[data-theme='dark'] .dash-card,
+:root[data-theme='dark'] .dash-profile-card,
+:root[data-theme='dark'] .dash-icon-btn {
+  background: #12211e;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+  box-shadow: 0 3px 0 #07100e;
+}
+
+:root[data-theme='dark'] .dash-quick-tile:hover,
+:root[data-theme='dark'] .dash-icon-btn:hover {
+  background: #19302c;
+}
+
+:root[data-theme='dark'] .dash-btn--secondary {
+  background: #12211e;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+}
+
+:root[data-theme='dark'] .dash-input,
+:root[data-theme='dark'] .dash-textarea {
+  background: #0e1a18;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+}
+
+:root[data-theme='dark'] .dash-avatar-btn {
+  background: #12211e;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+}
+
+/* Ensure crisp white text in dark mode */
+:root[data-theme='dark'] .dash-main,
+:root[data-theme='dark'] .dash-main h1,
+:root[data-theme='dark'] .dash-main h2,
+:root[data-theme='dark'] .dash-main h3,
+:root[data-theme='dark'] .dash-main p,
+:root[data-theme='dark'] .dash-main td,
+:root[data-theme='dark'] .dash-main th,
+:root[data-theme='dark'] .dash-main label,
+:root[data-theme='dark'] .dash-main strong,
+:root[data-theme='dark'] .profile-page h1,
+:root[data-theme='dark'] .profile-page h2,
+:root[data-theme='dark'] .profile-page p,
+:root[data-theme='dark'] .profile-page span,
+:root[data-theme='dark'] .profile-page label {
+  color: #ffffff;
+}
+
+/* Professional Polish: Focus states, smooth selection & clean scrollbars */
+::selection {
+  background: #d7f33c;
+  color: #11181c;
+}
+
+:focus-visible {
+  outline: 2.5px solid #054a42;
+  outline-offset: 2px;
+}
+
+:root[data-theme='dark'] :focus-visible {
+  outline-color: #d7f33c;
+}
+
+button,
+a {
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fbf9f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7cbbf;
+  border-radius: 999px;
+  border: 2px solid #fbf9f0;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0b1412;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #2c4a44;
+  border-color: #0b1412;
+}

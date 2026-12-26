@@ -13,6 +13,7 @@ import CustomerPortal from './components/CustomerPortal.jsx';
 import OperationsPage from './components/OperationsPage.jsx';
 import AuthPage from './components/AuthPage.jsx';
 import Dashboard from './components/Dashboard.jsx';
+import ProfilePage from './components/ProfilePage.jsx';
 
 const LOADER_HOLD_MS = 450;
 const LOADER_FADE_MS = 420;
@@ -34,6 +35,7 @@ function getInitialPage() {
   if (hash === '#signup') return 'signup';
   if (hash === '#login') return 'login';
   if (hash === '#dashboard') return 'dashboard';
+  if (hash === '#profile') return 'profile';
   return 'home';
 }
 
@@ -78,6 +80,7 @@ function App() {
       else if (hash === '#signup') setActivePage('signup');
       else if (hash === '#login') setActivePage('login');
       else if (hash === '#dashboard') setActivePage('dashboard');
+      else if (hash === '#profile') setActivePage('profile');
     };
     window.addEventListener('hashchange', syncHash);
     return () => window.removeEventListener('hashchange', syncHash);
@@ -86,7 +89,7 @@ function App() {
   const navigateTo = useCallback((page, sectionId) => {
     setActivePage(page);
 
-    const hashPages = new Set(['operations', 'signup', 'login', 'dashboard']);
+    const hashPages = new Set(['operations', 'signup', 'login', 'dashboard', 'profile']);
     if (hashPages.has(page)) {
       const nextHash = `#${page}`;
       if (window.location.hash !== nextHash) {
@@ -100,7 +103,8 @@ function App() {
       window.location.hash === '#operations' ||
       window.location.hash === '#signup' ||
       window.location.hash === '#login' ||
-      window.location.hash === '#dashboard'
+      window.location.hash === '#dashboard' ||
+      window.location.hash === '#profile'
     ) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
@@ -178,7 +182,6 @@ function App() {
           isHiding={isLoaderHiding}
           holdDelayMs={LOADER_HOLD_MS}
           onSequenceComplete={dismissLoader}
-          onSkip={dismissLoader}
         />
       )}
 
@@ -277,6 +280,17 @@ function App() {
             onOpenReport={() => navigateTo('report')}
             onBackHome={() => navigateTo('home')}
             onLogout={handleLogout}
+          />
+        )}
+
+        {activePage === 'profile' && (
+          <ProfilePage
+            user={user}
+            selectedStreet={selectedStreet}
+            onUpdateUser={handleUpdateUser}
+            onSelectStreet={setSelectedStreet}
+            onBackDashboard={() => navigateTo('dashboard')}
+            onBackHome={() => navigateTo('home')}
           />
         )}
       </main>

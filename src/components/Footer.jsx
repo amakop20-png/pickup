@@ -1,4 +1,5 @@
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
+import { WhatsAppIcon, InstagramIcon, XIcon } from './Icons.jsx';
 import './Footer.css';
 
 function Footer({ onNavigate }) {
@@ -27,29 +28,15 @@ function Footer({ onNavigate }) {
           </p>
         </div>
 
-        <nav className="site-footer__links" aria-label="Footer navigation">
-          <a href="#pickup-days" onClick={(e) => handleLink(e, 'home', 'pickup-days')}>
-            Pickup days
-          </a>
-          <a href="#street-details" onClick={(e) => handleLink(e, 'details')}>
-            Street details
-          </a>
-          <a href="#report-missed" onClick={(e) => handleLink(e, 'report')}>
-            Missed pickup
-          </a>
-          <a href="#activate" onClick={(e) => handleLink(e, 'activate')}>
-            Activate pass
-          </a>
-          <a href="#signup" onClick={(e) => handleLink(e, 'signup')}>
-            Sign up
-          </a>
-          <a href="#dashboard" onClick={(e) => handleLink(e, 'dashboard')}>
-            Dashboard
-          </a>
-          <a href="#operations" onClick={(e) => handleLink(e, 'operations')}>
-            Operations
-          </a>
-        </nav>
+        <div className="site-footer__about">
+          <h3 className="site-footer__heading">About Us</h3>
+          <p className="site-footer__tagline">
+            Pickup is Port Harcourt’s reliable weekly doorstep waste collection
+            service. We help households and businesses keep their streets clean
+            with fixed pickup days, smart WhatsApp and SMS reminders, and fast
+            catch-up support whenever you need it.
+          </p>
+        </div>
 
         <div className="site-footer__contact">
           <a href="mailto:hello@pickupph.ng">hello@pickupph.ng</a>
@@ -62,22 +49,28 @@ function Footer({ onNavigate }) {
             href="https://wa.me/2348030007425"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
           >
-            WhatsApp
+            <WhatsAppIcon size={20} />
           </a>
           <a
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
           >
-            Instagram
+            <InstagramIcon size={20} />
           </a>
           <a
             href="https://x.com"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="X"
+            title="X"
           >
-            X
+            <XIcon size={18} />
           </a>
         </div>
       </div>
