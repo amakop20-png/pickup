@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
+import { registerUser, loginUser } from '../services/authService.js';
 import './AuthPage.css';
 
 const STREETS = [
@@ -71,86 +72,38 @@ function AuthPage({
     setInfoNotice('');
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
     setInfoNotice('');
 
-    if (isSignup && form.fullName.trim().length < 2) {
-      setError('Please enter your full name.');
-      return;
-    }
-
-    if (!form.email.trim() || !form.email.includes('@')) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
-    if (form.password.length < 6) {
-      setError('Password must be at least 6 characters.');
-      return;
-    }
-
-    const normalizedEmail = form.email.trim().toLowerCase();
-    const USERS_KEY = 'pickup_users';
-    let savedUsers = [];
-    try {
-      const raw = window.localStorage.getItem(USERS_KEY);
-      savedUsers = raw ? JSON.parse(raw) : [];
-    } catch {
-      savedUsers = [];
-    }
-
     if (isSignup) {
-      const existing = savedUsers.find((u) => u.email?.toLowerCase() === normalizedEmail);
-      if (existing) {
-        setError('An account with this email already exists. Please log in instead.');
-        return;
-      }
-
-      const derivedName =
-        form.fullName.trim() ||
-        form.email
-          .split('@')[0]
-          .replace(/[._-]+/g, ' ')
-          .replace(/\b\w/g, (c) => c.toUpperCase());
-
-      const userProfile = {
-        fullName: derivedName,
-        email: normalizedEmail,
-        password: form.password,
-        phone: form.phone.trim() || '0803 123 4567',
-        street: form.street,
-        houseNumber: 'Plot 14',
-        gateNote: 'Leave tied bags beside the black gate by 6:30 AM.',
-        memberSince: 'December 2026',
-        plan: 'Weekly Doorstep Pass',
-      };
-
       try {
-        window.localStorage.setItem(USERS_KEY, JSON.stringify([...savedUsers, userProfile]));
-      } catch {
-        // Ignore storage restrictions
+        await registerUser({
+          fullName: form.fullName,
+          email: form.email,
+          password: form.password,
+          phone: form.phone,
+          street: form.street,
+        });
+        setMode('login');
+        setForm((prev) => ({ ...prev, password: '' }));
+        setInfoNotice('Account created successfully! Please log in with your email and password.');
+      } catch (err) {
+        setError(err.message || 'Could not create account.');
       }
-
-      setMode('login');
-      setForm((prev) => ({ ...prev, password: '' }));
-      setInfoNotice('Account created successfully! Please log in with your email and password.');
       return;
     }
 
-    // Login: check saved credentials
-    const matched = savedUsers.find((u) => u.email?.toLowerCase() === normalizedEmail);
-    if (!matched) {
-      setError('No account found with this email. Please sign up first.');
-      return;
+    try {
+      const profile = await loginUser({
+        email: form.email,
+        password: form.password,
+      });
+      onAuthSuccess?.(profile);
+    } catch (err) {
+      setError(err.message || 'Invalid email or password.');
     }
-    if (matched.password !== form.password) {
-      setError('Incorrect password. Please try again.');
-      return;
-    }
-
-    onAuthSuccess?.(matched);
   };
 
   const handleForgotPassword = () => {

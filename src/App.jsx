@@ -15,19 +15,15 @@ import AuthPage from './components/AuthPage.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
 import TrackerPage from './components/TrackerPage.jsx';
+import {
+  getCurrentUser,
+  updateCurrentUser,
+  logoutUser,
+} from './services/authService.js';
 
 const LOADER_HOLD_MS = 450;
 const LOADER_FADE_MS = 420;
-const USER_STORAGE_KEY = 'pickup_user_profile';
-
-function loadStoredUser() {
-  try {
-    const raw = window.localStorage.getItem(USER_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
+const PROTECTED_PAGES = new Set(['dashboard', 'profile', 'report']);
 
 function getInitialPage() {
   if (typeof window === 'undefined') return 'home';
@@ -35,8 +31,8 @@ function getInitialPage() {
   if (hash === '#operations') return 'operations';
   if (hash === '#signup') return 'signup';
   if (hash === '#login') return 'login';
-  if (hash === '#dashboard') return 'dashboard';
-  if (hash === '#profile') return 'profile';
+  if (hash === '#dashboard') return getCurrentUser() ? 'dashboard' : 'login';
+  if (hash === '#profile') return getCurrentUser() ? 'profile' : 'login';
   if (hash === '#track') return 'track';
   return 'home';
 }
@@ -48,9 +44,9 @@ function App() {
   const [heroReady, setHeroReady] = useState(false);
 
   const [activePage, setActivePage] = useState(getInitialPage);
-  const [user, setUser] = useState(loadStoredUser);
+  const [user, setUser] = useState(() => getCurrentUser());
   const [selectedStreet, setSelectedStreet] = useState(
-    () => loadStoredUser()?.street || 'Aba Road',
+    () => getCurrentUser()?.street || 'Aba Road',
   );
   const [activatedPass, setActivatedPass] = useState({
     active: false,
@@ -89,75 +85,66 @@ function App() {
     return () => window.removeEventListener('hashchange', syncHash);
   }, []);
 
-  const navigateTo = useCallback((page, sectionId) => {
-    setActivePage(page);
+  const navigateTo = useCallback(
+    (page, sectionId) => {
+      const targetPage =
+        PROTECTED_PAGES.has(page) && !getCurrentUser() ? 'login' : page;
+      setActivePage(targetPage);
 
-    const hashPages = new Set(['operations', 'signup', 'login', 'dashboard', 'profile', 'track']);
-    if (hashPages.has(page)) {
-      const nextHash = `#${page}`;
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState(null, '', nextHash);
+      const hashPages = new Set(['operations', 'signup', 'login', 'dashboard', 'profile', 'track']);
+      if (hashPages.has(targetPage)) {
+        const nextHash = `#${targetPage}`;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
+
+      if (
+        window.location.hash === '#operations' ||
+        window.location.hash === '#signup' ||
+        window.location.hash === '#login' ||
+        window.location.hash === '#dashboard' ||
+        window.location.hash === '#profile' ||
+        window.location.hash === '#track'
+      ) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      if (targetPage === 'home' && sectionId) {
+        window.setTimeout(() => {
+          document
+            .getElementById(sectionId)
+            ?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+        return;
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (
-      window.location.hash === '#operations' ||
-      window.location.hash === '#signup' ||
-      window.location.hash === '#login' ||
-      window.location.hash === '#dashboard' ||
-      window.location.hash === '#profile' ||
-      window.location.hash === '#track'
-    ) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-
-    if (page === 'home' && sectionId) {
-      window.setTimeout(() => {
-        document
-          .getElementById(sectionId)
-          ?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-      return;
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    },
+    [],
+  );
 
   const handleAuthSuccess = useCallback(
     (profile) => {
       setUser(profile);
       setSelectedStreet(profile.street || 'Aba Road');
-      try {
-        window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(profile));
-      } catch {
-        // Ignore storage restrictions
-      }
       navigateTo('dashboard');
     },
     [navigateTo],
   );
 
   const handleUpdateUser = useCallback((updatedProfile) => {
-    setUser((prev) => {
-      const merged = { ...(prev || {}), ...updatedProfile };
-      try {
-        window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(merged));
-      } catch {
-        // Ignore storage restrictions
-      }
-      return merged;
-    });
+    const updated = updateCurrentUser(updatedProfile);
+    if (updated) {
+      setUser(updated);
+    }
   }, []);
 
   const handleLogout = useCallback(() => {
+    logoutUser();
     setUser(null);
-    try {
-      window.localStorage.removeItem(USER_STORAGE_KEY);
-    } catch {
-      // Ignore storage restrictions
-    }
     navigateTo('login');
   }, [navigateTo]);
 
