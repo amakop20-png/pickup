@@ -8,6 +8,8 @@
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
+export const TRACKING_WS_URL = import.meta.env.VITE_TRACKING_WS_URL || '';
+
 export const API_ROUTES = {
   // Auth
   signup: `${API_BASE_URL}/auth/signup`,
@@ -30,6 +32,11 @@ export const API_ROUTES = {
   requestCatchup: `${API_BASE_URL}/pickups/catchup`,
   reportMissed: `${API_BASE_URL}/pickups/report-missed`,
   activatePass: `${API_BASE_URL}/passes/activate`,
+
+  // Real-time Vehicle Tracking
+  getActiveTracking: `${API_BASE_URL}/tracking/active`,
+  getCollectionLocation: (collectionId) =>
+    `${API_BASE_URL}/tracking/${encodeURIComponent(collectionId)}/location`,
 };
 
 /**

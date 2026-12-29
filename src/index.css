@@ -23,6 +23,7 @@
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: clip;
   background-color: #fffef6;
   color: #11181c;
 }

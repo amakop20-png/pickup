@@ -801,6 +801,19 @@
 }
 
 @media (max-width: 580px) {
+  .dash-main {
+    padding: 18px 14px 28px;
+  }
+
+  .dash-topbar {
+    align-items: flex-start;
+  }
+
+  .dash-topbar__actions {
+    width: 100%;
+    align-items: center;
+  }
+
   .dash-stats-grid,
   .dash-form-grid,
   .dash-streets-grid {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
+import TrackerPage from './TrackerPage.jsx';
 import {
   AlertCircleIcon,
   ArrowLeftIcon,
@@ -11,6 +12,7 @@ import {
   HistoryIcon,
   LayoutGridIcon,
   LogOutIcon,
+  MapPinIcon,
   MenuIcon,
   MoonIcon,
   PlusIcon,
@@ -38,6 +40,7 @@ const INITIAL_HISTORY = [
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', Icon: LayoutGridIcon },
+  { id: 'track', label: 'Track Crew', Icon: MapPinIcon },
   { id: 'schedule', label: 'Street & Schedule', Icon: CalendarIcon },
   { id: 'reminders', label: 'Reminders', Icon: BellIcon },
   { id: 'history', label: 'Pickup History', Icon: HistoryIcon },
@@ -237,6 +240,7 @@ function Dashboard({
             <span className="dash-pill-tag">{currentStreetObj.zone} · ACTIVE</span>
             <h1 className="dash-title">
               {activeTab === 'overview' && `Welcome back, ${displayName.split(' ')[0]}`}
+              {activeTab === 'track' && 'Track Pickup Crew'}
               {activeTab === 'profile' && 'User Profile'}
               {activeTab === 'schedule' && 'Street & Schedule'}
               {activeTab === 'reminders' && 'Reminder Preferences'}
@@ -296,6 +300,16 @@ function Dashboard({
         {activeTab === 'overview' && (
           <div className="dash-content">
             <div className="dash-quick-actions" aria-label="Quick navigation">
+              <button
+                type="button"
+                className="dash-quick-tile"
+                onClick={() => handleTabSelect('track')}
+              >
+                <span className="dash-quick-tile__icon dash-quick-tile__icon--teal">
+                  <MapPinIcon size={18} />
+                </span>
+                <span>Track Crew</span>
+              </button>
               <button
                 type="button"
                 className="dash-quick-tile"
@@ -492,6 +506,18 @@ function Dashboard({
                 </table>
               </div>
             </section>
+          </div>
+        )}
+
+        {/* TRACK CREW TAB */}
+        {activeTab === 'track' && (
+          <div className="dash-content">
+            <TrackerPage
+              selectedStreet={currentStreetObj.name}
+              onSelectStreet={handleStreetChange}
+              onOpenReport={onOpenReport}
+              embedded
+            />
           </div>
         )}
 

@@ -10,6 +10,7 @@
   padding: 15px clamp(20px, 5vw, 64px);
   box-sizing: border-box;
   background: #ff73e5;
+  border-bottom: 2px solid #11181c;
   color: #11181c;
   font-family: var(--sans);
 }

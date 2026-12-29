@@ -474,8 +474,9 @@
   }
 
   .hero-headline-bar {
-    font-size: clamp(1.75rem, 8.2vw, 2.55rem);
+    font-size: clamp(1.7rem, 8vw, 2.55rem);
     padding: 0.16em 0.32em 0.14em;
+    overflow-wrap: break-word;
   }
 
   .hero-description {
@@ -486,13 +487,14 @@
   .hero-actions {
     width: 100%;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 14px;
   }
 
   .hero-btn {
     width: 100%;
-    max-width: 280px;
+    min-height: 48px;
+    max-width: 320px;
   }
 
   .hero-sticker-cluster {

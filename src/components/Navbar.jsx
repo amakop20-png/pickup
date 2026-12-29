@@ -85,6 +85,15 @@ function Navbar({
           </li>
           <li>
             <a
+              href="#track"
+              aria-current={activePage === 'track' ? 'page' : undefined}
+              onClick={(e) => handleNavClick(e, 'track')}
+            >
+              <MapPinIcon size={15} /> Track crew
+            </a>
+          </li>
+          <li>
+            <a
               href="#report-missed"
               aria-current={activePage === 'report' ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, 'report')}

@@ -448,129 +448,14 @@
   color: #11181c;
 }
 
+@media (max-width: 1024px) {
+  .streets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
-  .streets-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
-  margin-bottom: 24px;
-}
-
-.streets-search-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 1 1 280px;
-  max-width: 420px;
-}
-
-.streets-search-input {
-  width: 100%;
-  padding: 11px 64px 11px 16px;
-  border: 2px solid #11181c;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #11181c;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  outline: none;
-  transition: box-shadow 160ms ease;
-}
-
-.streets-search-input:focus {
-  box-shadow: 0 3px 0 #11181c;
-}
-
-.streets-search-clear {
-  position: absolute;
-  right: 10px;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: #f0eee4;
-  color: #11181c;
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.streets-filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.streets-filter-pill {
-  padding: 7px 14px;
-  border: 2px solid #11181c;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #11181c;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background-color 150ms ease, transform 150ms ease;
-}
-
-.streets-filter-pill.is-active {
-  background: #d7f33c;
-  transform: translateY(-1px);
-}
-
-.streets-empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 36px 24px;
-  border: 2.5px dashed #11181c;
-  border-radius: 18px;
-  background: #ffffff;
-  text-align: center;
-}
-
-.streets-empty-state p {
-  margin: 0 0 6px;
-  font-size: 0.9rem;
-  color: #3f484d;
-}
-
-.streets-map-section {
-  margin-top: 28px;
-}
-
-.streets-map-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin-bottom: 12px;
-}
-
-.streets-map-header p {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #3f484d;
-}
-
-.streets-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.streets-grid {
+  .streets-grid {
     grid-template-columns: 1fr;
   }
 
@@ -580,5 +465,26 @@
 
   .streets-extra-list {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .streets-search-wrap {
+    max-width: none;
+    width: 100%;
+  }
+
+  .streets-selected-bar {
+    padding: 16px;
+  }
+
+  .streets-selected-bar__actions {
+    width: 100%;
+  }
+
+  .streets-action-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    min-height: 44px;
   }
 }

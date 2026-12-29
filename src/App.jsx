@@ -14,6 +14,7 @@ import OperationsPage from './components/OperationsPage.jsx';
 import AuthPage from './components/AuthPage.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
+import TrackerPage from './components/TrackerPage.jsx';
 
 const LOADER_HOLD_MS = 450;
 const LOADER_FADE_MS = 420;
@@ -36,6 +37,7 @@ function getInitialPage() {
   if (hash === '#login') return 'login';
   if (hash === '#dashboard') return 'dashboard';
   if (hash === '#profile') return 'profile';
+  if (hash === '#track') return 'track';
   return 'home';
 }
 
@@ -81,6 +83,7 @@ function App() {
       else if (hash === '#login') setActivePage('login');
       else if (hash === '#dashboard') setActivePage('dashboard');
       else if (hash === '#profile') setActivePage('profile');
+      else if (hash === '#track') setActivePage('track');
     };
     window.addEventListener('hashchange', syncHash);
     return () => window.removeEventListener('hashchange', syncHash);
@@ -89,7 +92,7 @@ function App() {
   const navigateTo = useCallback((page, sectionId) => {
     setActivePage(page);
 
-    const hashPages = new Set(['operations', 'signup', 'login', 'dashboard', 'profile']);
+    const hashPages = new Set(['operations', 'signup', 'login', 'dashboard', 'profile', 'track']);
     if (hashPages.has(page)) {
       const nextHash = `#${page}`;
       if (window.location.hash !== nextHash) {
@@ -104,7 +107,8 @@ function App() {
       window.location.hash === '#signup' ||
       window.location.hash === '#login' ||
       window.location.hash === '#dashboard' ||
-      window.location.hash === '#profile'
+      window.location.hash === '#profile' ||
+      window.location.hash === '#track'
     ) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
@@ -290,6 +294,16 @@ function App() {
             onUpdateUser={handleUpdateUser}
             onSelectStreet={setSelectedStreet}
             onBackDashboard={() => navigateTo('dashboard')}
+            onBackHome={() => navigateTo('home')}
+          />
+        )}
+
+        {activePage === 'track' && (
+          <TrackerPage
+            selectedStreet={selectedStreet}
+            onSelectStreet={setSelectedStreet}
+            onOpenReport={() => navigateTo('report')}
+            onBackDashboard={user ? () => navigateTo('dashboard') : undefined}
             onBackHome={() => navigateTo('home')}
           />
         )}
