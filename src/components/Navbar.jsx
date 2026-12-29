@@ -101,33 +101,21 @@ function Navbar({
         </ul>
 
         <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          {user ? (
-            <a
-              href="#dashboard"
-              className="nav-btn"
-              onClick={(e) => handleNavClick(e, 'dashboard')}
-            >
-              <UserIcon size={16} /> Dashboard
-            </a>
-          ) : (
-            <>
-              <a
-                href="#login"
-                className="nav-btn"
-                onClick={(e) => handleNavClick(e, 'login')}
-              >
-                Login
-              </a>
-              <a
-                href="#signup"
-                className="nav-btn"
-                style={{ background: '#11181c', color: '#ffffff' }}
-                onClick={(e) => handleNavClick(e, 'signup')}
-              >
-                Sign Up
-              </a>
-            </>
-          )}
+          <a
+            href="#login"
+            className="nav-btn"
+            onClick={(e) => handleNavClick(e, 'login')}
+          >
+            Login
+          </a>
+          <a
+            href="#signup"
+            className="nav-btn"
+            style={{ background: '#11181c', color: '#ffffff' }}
+            onClick={(e) => handleNavClick(e, 'signup')}
+          >
+            Sign Up
+          </a>
         </div>
       </div>
     </nav>

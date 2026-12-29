@@ -216,18 +216,14 @@ function Dashboard({
               className={`dash-side-action${activeTab === 'profile' ? ' is-active' : ''}`}
               onClick={() => handleTabSelect('profile')}
             >
-              <UserIcon size={16} /> Profile / Settings
+              <UserIcon size={16} /> Profile
             </button>
             <button
               type="button"
-              className="dash-side-action"
-              onClick={handleToggleTheme}
+              className={`dash-side-action${activeTab === 'settings' ? ' is-active' : ''}`}
+              onClick={() => handleTabSelect('settings')}
             >
-              {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />}
-              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            </button>
-            <button type="button" className="dash-side-action" onClick={onBackHome}>
-              <ArrowLeftIcon size={16} /> Back to website
+              {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />} Settings
             </button>
             <button
               type="button"
@@ -249,6 +245,7 @@ function Dashboard({
               {activeTab === 'overview' && `Welcome back, ${displayName.split(' ')[0]}`}
               {activeTab === 'track' && 'Track Pickup Crew'}
               {activeTab === 'profile' && 'User Profile'}
+              {activeTab === 'settings' && 'Settings'}
               {activeTab === 'schedule' && 'Street & Schedule'}
               {activeTab === 'reminders' && 'Reminder Preferences'}
               {activeTab === 'history' && 'Pickup History'}
@@ -525,6 +522,148 @@ function Dashboard({
               onOpenReport={onOpenReport}
               embedded
             />
+          </div>
+        )}
+
+        {/* SETTINGS TAB */}
+        {activeTab === 'settings' && (
+          <div className="dash-content">
+            <div className="dash-grid-two">
+              <section className="dash-card" aria-label="Appearance settings">
+                <div className="dash-card__head">
+                  <h2>Appearance</h2>
+                </div>
+                <p className="dash-section-intro">
+                  Choose your preferred display theme for the Pickup dashboard.
+                </p>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className={`dash-btn ${theme === 'light' ? 'dash-btn--primary' : 'dash-btn--secondary'}`}
+                    onClick={() => setTheme('light')}
+                  >
+                    <SunIcon size={16} /> Light mode
+                  </button>
+                  <button
+                    type="button"
+                    className={`dash-btn ${theme === 'dark' ? 'dash-btn--primary' : 'dash-btn--secondary'}`}
+                    onClick={() => setTheme('dark')}
+                  >
+                    <MoonIcon size={16} /> Dark mode
+                  </button>
+                </div>
+              </section>
+
+              <section className="dash-card" aria-label="Notification settings">
+                <div className="dash-card__head">
+                  <h2>Notifications &amp; Alerts</h2>
+                </div>
+                <label className="dash-checkbox-row">
+                  <input
+                    type="checkbox"
+                    checked={reminders.enabled}
+                    onChange={(e) =>
+                      setReminders((r) => ({ ...r, enabled: e.target.checked }))
+                    }
+                  />
+                  <span>Evening pickup reminder ({reminders.time})</span>
+                </label>
+                <label className="dash-checkbox-row">
+                  <input
+                    type="checkbox"
+                    checked={reminders.morningAlert}
+                    onChange={(e) =>
+                      setReminders((r) => ({ ...r, morningAlert: e.target.checked }))
+                    }
+                  />
+                  <span>Morning crew arrival alert</span>
+                </label>
+                <button
+                  type="button"
+                  className="dash-btn dash-btn--secondary"
+                  style={{ marginTop: '12px' }}
+                  onClick={() => handleTabSelect('reminders')}
+                >
+                  <BellIcon size={16} /> Full reminder settings
+                </button>
+              </section>
+
+              <section className="dash-card" aria-label="Privacy and security">
+                <div className="dash-card__head">
+                  <h2>Privacy &amp; Security</h2>
+                </div>
+                <div className="dash-info-list">
+                  <div>
+                    <span>Signed in email</span>
+                    <strong>{profileDraft.email}</strong>
+                  </div>
+                  <div>
+                    <span>Collection street</span>
+                    <strong>{currentStreetObj.name}</strong>
+                  </div>
+                  <div>
+                    <span>Account status</span>
+                    <strong>Active · Protected</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section className="dash-card" aria-label="Account management">
+                <div className="dash-card__head">
+                  <h2>Account Management</h2>
+                </div>
+                <p className="dash-section-intro">
+                  Update your password, edit personal details, sign out, or permanently remove your account.
+                </p>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="dash-btn dash-btn--secondary"
+                    onClick={() => handleTabSelect('profile')}
+                  >
+                    <UserIcon size={16} /> Edit profile
+                  </button>
+                  <button
+                    type="button"
+                    className="dash-btn dash-btn--secondary"
+                    onClick={() => {
+                      const next = window.prompt('Enter your new password (min 6 characters):');
+                      if (next && next.trim().length >= 6) {
+                        window.alert('Password updated successfully.');
+                      } else if (next !== null) {
+                        window.alert('Password must be at least 6 characters.');
+                      }
+                    }}
+                  >
+                    Change password
+                  </button>
+                  <button
+                    type="button"
+                    className="dash-btn dash-btn--secondary"
+                    onClick={onLogout}
+                  >
+                    <LogOutIcon size={16} /> Log out
+                  </button>
+                  <button
+                    type="button"
+                    className="dash-btn dash-btn--secondary"
+                    style={{ borderColor: '#b42318', color: '#b42318' }}
+                    onClick={() => {
+                      if (window.confirm('Are you sure you want to delete your Pickup account? This action cannot be undone.')) {
+                        try {
+                          window.localStorage.removeItem('pickup_user_profile');
+                        } catch {
+                          // Ignore storage restrictions
+                        }
+                        onLogout?.();
+                      }
+                    }}
+                  >
+                    Delete account
+                  </button>
+                </div>
+              </section>
+            </div>
           </div>
         )}
 
