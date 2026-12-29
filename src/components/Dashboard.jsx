@@ -187,20 +187,6 @@ function Dashboard({
           >
             <PickupLogoAnimation variant="dark" size="sm" active={false} />
           </button>
-
-          <button
-            type="button"
-            className={`dash-avatar-btn${activeTab === 'profile' ? ' is-active' : ''}`}
-            onClick={() => handleTabSelect('profile')}
-            aria-label="Open profile"
-            title={`${displayName} — Open profile`}
-          >
-            {avatarUrl ? (
-              <img src={avatarUrl} alt={displayName} className="dash-avatar-img" />
-            ) : (
-              <span className="dash-avatar dash-avatar--sm">{initials}</span>
-            )}
-          </button>
         </div>
 
         <div className={`dash-sidebar__body${mobileMenuOpen ? ' is-open' : ''}`}>
