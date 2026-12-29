@@ -133,7 +133,9 @@ function AuthPage({
         // Ignore storage restrictions
       }
 
-      onAuthSuccess?.(userProfile);
+      setMode('login');
+      setForm((prev) => ({ ...prev, password: '' }));
+      setInfoNotice('Account created successfully! Please log in with your email and password.');
       return;
     }
 
