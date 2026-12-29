@@ -192,7 +192,8 @@ function App() {
       {activePage !== 'operations' &&
         activePage !== 'signup' &&
         activePage !== 'login' &&
-        activePage !== 'dashboard' && (
+        activePage !== 'dashboard' &&
+        activePage !== 'report' && (
           <Navbar
             holdDelayMs={LOADER_HOLD_MS}
             activePage={activePage}
@@ -236,11 +237,15 @@ function App() {
         )}
 
         {activePage === 'report' && (
-          <MissedPickupPage
-            streetName={selectedStreet}
+          <Dashboard
+            user={user}
+            selectedStreet={selectedStreet}
+            initialTab="report"
+            onUpdateUser={handleUpdateUser}
             onSelectStreet={setSelectedStreet}
-            onBackToDetails={() => navigateTo('details')}
+            onOpenReport={() => navigateTo('report')}
             onBackHome={() => navigateTo('home')}
+            onLogout={handleLogout}
           />
         )}
 
@@ -312,7 +317,8 @@ function App() {
       {activePage !== 'operations' &&
         activePage !== 'signup' &&
         activePage !== 'login' &&
-        activePage !== 'dashboard' && <Footer onNavigate={navigateTo} />}
+        activePage !== 'dashboard' &&
+        activePage !== 'report' && <Footer onNavigate={navigateTo} />}
     </>
   );
 }

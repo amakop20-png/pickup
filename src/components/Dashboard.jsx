@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
 import TrackerPage from './TrackerPage.jsx';
+import MissedPickupPage from './MissedPickupPage.jsx';
 import {
   AlertCircleIcon,
   ArrowLeftIcon,
@@ -58,13 +59,14 @@ function getInitials(name = 'Pickup Member') {
 function Dashboard({
   user,
   selectedStreet = 'Aba Road',
+  initialTab = 'overview',
   onUpdateUser,
   onSelectStreet,
   onOpenReport,
   onBackHome,
   onLogout,
 }) {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [historyFilter, setHistoryFilter] = useState('All');
   const [profileSaved, setProfileSaved] = useState(false);
@@ -244,6 +246,7 @@ function Dashboard({
             <h1 className="dash-title">
               {activeTab === 'overview' && `Welcome back, ${displayName.split(' ')[0]}`}
               {activeTab === 'track' && 'Track Pickup Crew'}
+              {activeTab === 'report' && 'Report Missed Pickup'}
               {activeTab === 'profile' && 'User Profile'}
               {activeTab === 'settings' && 'Settings'}
               {activeTab === 'schedule' && 'Street & Schedule'}
@@ -519,8 +522,20 @@ function Dashboard({
             <TrackerPage
               selectedStreet={currentStreetObj.name}
               onSelectStreet={handleStreetChange}
-              onOpenReport={onOpenReport}
+              onOpenReport={() => handleTabSelect('report')}
               embedded
+            />
+          </div>
+        )}
+
+        {/* REPORT MISSED PICKUP TAB */}
+        {activeTab === 'report' && (
+          <div className="dash-content">
+            <MissedPickupPage
+              streetName={currentStreetObj.name}
+              onSelectStreet={handleStreetChange}
+              onBackToDetails={() => handleTabSelect('schedule')}
+              onBackHome={() => handleTabSelect('overview')}
             />
           </div>
         )}
