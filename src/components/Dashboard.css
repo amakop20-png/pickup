@@ -806,12 +806,32 @@
   }
 
   .dash-topbar {
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dash-topbar > div:first-child {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .dash-title {
+    font-size: clamp(1.25rem, 5vw, 1.6rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .dash-topbar__actions {
-    width: 100%;
+    width: auto;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
     align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
   }
 
   .dash-stats-grid,

@@ -252,7 +252,7 @@ function Dashboard({
           <div>
             <span className="dash-pill-tag">{currentStreetObj.zone} · ACTIVE</span>
             <h1 className="dash-title">
-              {activeTab === 'overview' && `Welcome back, ${displayName.split(' ')[0]}`}
+              {activeTab === 'overview' && `Welcome, ${displayName.split(' ')[0]}`}
               {activeTab === 'track' && 'Track Pickup Crew'}
               {activeTab === 'report' && 'Report Missed Pickup'}
               {activeTab === 'profile' && 'User Profile'}
