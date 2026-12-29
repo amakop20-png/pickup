@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PickupLogoAnimation from './PickupLogoAnimation.jsx';
 import { PICKUP_ANIMATION_TIMINGS } from './pickupAnimationConfig.js';
-import { MapPinIcon, CalendarIcon, AlertCircleIcon, UserIcon } from './Icons.jsx';
+import { UserIcon } from './Icons.jsx';
 import './Navbar.css';
 
 function Navbar({
@@ -67,57 +67,68 @@ function Navbar({
         <ul className="nav-links">
           <li>
             <a
-              href="#pickup-days"
+              href="#top"
               aria-current={activePage === 'home' ? 'page' : undefined}
+              onClick={(e) => handleNavClick(e, 'home')}
+            >
+              Home
+            </a>
+          </li>
+          <li>
+            <a
+              href="#pickup-days"
               onClick={(e) => handleNavClick(e, 'home', 'pickup-days')}
             >
-              <CalendarIcon size={15} /> Pickup days
+              Services
             </a>
           </li>
           <li>
             <a
-              href="#street-details"
-              aria-current={activePage === 'details' ? 'page' : undefined}
-              onClick={(e) => handleNavClick(e, 'details')}
+              href="#how-it-works"
+              onClick={(e) => handleNavClick(e, 'home', 'how-it-works')}
             >
-              <MapPinIcon size={15} /> Street details
+              How It Works
             </a>
           </li>
           <li>
             <a
-              href="#track"
-              aria-current={activePage === 'track' ? 'page' : undefined}
-              onClick={(e) => handleNavClick(e, 'track')}
+              href="#faq"
+              onClick={(e) => handleNavClick(e, 'home', 'faq')}
             >
-              <MapPinIcon size={15} /> Track crew
-            </a>
-          </li>
-          <li>
-            <a
-              href="#report-missed"
-              aria-current={activePage === 'report' ? 'page' : undefined}
-              onClick={(e) => handleNavClick(e, 'report')}
-            >
-              <AlertCircleIcon size={15} /> Missed pickup
-            </a>
-          </li>
-          <li>
-            <a
-              href={user ? '#dashboard' : '#login'}
-              onClick={(e) => handleNavClick(e, user ? 'dashboard' : 'login')}
-            >
-              <UserIcon size={15} /> {user ? 'Dashboard' : 'Log in'}
+              Contact
             </a>
           </li>
         </ul>
 
-        <a
-          href="#profile"
-          className="nav-btn"
-          onClick={(e) => handleNavClick(e, 'profile')}
-        >
-          <UserIcon size={16} /> Profile
-        </a>
+        <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          {user ? (
+            <a
+              href="#dashboard"
+              className="nav-btn"
+              onClick={(e) => handleNavClick(e, 'dashboard')}
+            >
+              <UserIcon size={16} /> Dashboard
+            </a>
+          ) : (
+            <>
+              <a
+                href="#login"
+                className="nav-btn"
+                onClick={(e) => handleNavClick(e, 'login')}
+              >
+                Login
+              </a>
+              <a
+                href="#signup"
+                className="nav-btn"
+                style={{ background: '#11181c', color: '#ffffff' }}
+                onClick={(e) => handleNavClick(e, 'signup')}
+              >
+                Sign Up
+              </a>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   );

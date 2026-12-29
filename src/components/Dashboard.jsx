@@ -40,10 +40,10 @@ const INITIAL_HISTORY = [
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', Icon: LayoutGridIcon },
-  { id: 'track', label: 'Track Crew', Icon: MapPinIcon },
-  { id: 'schedule', label: 'Street & Schedule', Icon: CalendarIcon },
-  { id: 'reminders', label: 'Reminders', Icon: BellIcon },
+  { id: 'track', label: 'Track Collection', Icon: MapPinIcon },
+  { id: 'schedule', label: 'Schedule Collection', Icon: CalendarIcon },
   { id: 'history', label: 'Pickup History', Icon: HistoryIcon },
+  { id: 'reminders', label: 'Notifications', Icon: BellIcon },
 ];
 
 function getInitials(name = 'Pickup Member') {
@@ -211,6 +211,13 @@ function Dashboard({
           </nav>
 
           <div className="dash-sidebar__footer">
+            <button
+              type="button"
+              className={`dash-side-action${activeTab === 'profile' ? ' is-active' : ''}`}
+              onClick={() => handleTabSelect('profile')}
+            >
+              <UserIcon size={16} /> Profile / Settings
+            </button>
             <button
               type="button"
               className="dash-side-action"
