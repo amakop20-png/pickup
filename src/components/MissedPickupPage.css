@@ -491,3 +491,76 @@
     align-items: flex-start;
   }
 }
+
+/* Dark Mode Theme Support */
+:root[data-theme='dark'] .missed-page {
+  color: #f4f6f5;
+}
+
+:root[data-theme='dark'] .missed-form-section {
+  background: #0b1412;
+  color: #f4f6f5;
+}
+
+:root[data-theme='dark'] .missed-hero {
+  background: #042e29;
+  border-bottom-color: #1f3d38;
+}
+
+:root[data-theme='dark'] .missed-truck-card {
+  background: #12211e;
+  border-color: #2c4a44;
+  box-shadow: 0 8px 0 #07100e;
+}
+
+:root[data-theme='dark'] .missed-truck-grid {
+  background: #0e1a18;
+}
+
+:root[data-theme='dark'] .missed-truck-road {
+  background: #1b3833;
+}
+
+:root[data-theme='dark'] .missed-section-title,
+:root[data-theme='dark'] .missed-block-title,
+:root[data-theme='dark'] .missed-form label {
+  color: #f4f6f5;
+}
+
+:root[data-theme='dark'] .missed-form input,
+:root[data-theme='dark'] .missed-form textarea,
+:root[data-theme='dark'] .missed-form select {
+  background: #12211e;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+}
+
+:root[data-theme='dark'] .missed-street-box {
+  background: #162e29;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+  box-shadow: 0 5px 0 #07100e;
+}
+
+:root[data-theme='dark'] .missed-street-box__info select {
+  background: #0e1a18;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+}
+
+:root[data-theme='dark'] .missed-btn--light {
+  background: #12211e;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+  box-shadow: 0 4px 0 #07100e;
+}
+
+:root[data-theme='dark'] .missed-issue-card--cream {
+  background: #162925;
+  color: #f4f6f5;
+  border-color: #2c4a44;
+}
+
+:root[data-theme='dark'] .missed-issue-card--cream p {
+  color: #d0dbd7;
+}

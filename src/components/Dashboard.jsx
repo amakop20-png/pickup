@@ -229,6 +229,14 @@ function Dashboard({
             </button>
             <button
               type="button"
+              className="dash-side-action"
+              onClick={handleToggleTheme}
+            >
+              {theme === 'dark' ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
+            <button
+              type="button"
               className="dash-side-action dash-side-action--logout"
               onClick={onLogout}
             >
