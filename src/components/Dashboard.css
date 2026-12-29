@@ -801,8 +801,17 @@
 }
 
 @media (max-width: 580px) {
+  .dash-layout {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   .dash-main {
-    padding: 18px 14px 28px;
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 14px 28px;
+    overflow-x: clip;
   }
 
   .dash-topbar {
@@ -810,16 +819,18 @@
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 18px;
   }
 
   .dash-topbar > div:first-child {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 auto;
   }
 
   .dash-title {
-    font-size: clamp(1.25rem, 5vw, 1.6rem);
+    font-size: clamp(1.2rem, 5vw, 1.55rem);
+    line-height: 1.15;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -827,17 +838,67 @@
 
   .dash-topbar__actions {
     width: auto;
-    flex-shrink: 0;
+    flex: 0 0 auto;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
   }
 
+  /* Keep header single-line on mobile: avatar & theme toggle stay right;
+     full action buttons remain accessible in the Quick Actions grid below. */
+  .dash-topbar__actions .dash-btn {
+    display: none;
+  }
+
+  .dash-icon-btn,
+  .dash-avatar-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .dash-card {
+    padding: 16px;
+    box-shadow: 2px 3px 0 #11181c;
+  }
+
+  .dash-stat-card {
+    padding: 16px;
+    box-shadow: 2px 3px 0 #11181c;
+  }
+
+  .dash-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dash-quick-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .dash-quick-tile {
+    padding: 12px 6px;
+    font-size: 0.74rem;
+  }
+
   .dash-stats-grid,
   .dash-form-grid,
   .dash-streets-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Prevent hover-lift jitter on touch devices */
+  .dash-btn:hover,
+  .dash-quick-tile:hover,
+  .dash-icon-btn:hover,
+  .dash-avatar-btn:hover {
+    transform: none;
   }
 }
 
